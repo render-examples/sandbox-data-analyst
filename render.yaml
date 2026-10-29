@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: sandbox-data-analyst
+    runtime: python
+    plan: starter
+    region: oregon
+    buildCommand: uv sync --frozen --no-dev
+    startCommand: uv run --no-sync uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: RENDER_API_KEY
+        sync: false
+      - key: RENDER_WORKSPACE_ID
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: API_TOKEN
+        generateValue: true
